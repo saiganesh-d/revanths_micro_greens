@@ -36,7 +36,7 @@ export default function Scene({ children, className }: SceneProps) {
           
           {children}
 
-          <EffectComposer disableNormalPass>
+          <EffectComposer enableNormalPass={false}>
              <Bloom luminanceThreshold={0.2} mipmapBlur intensity={1.5} radius={0.4} />
              <Vignette eskil={false} offset={0.1} darkness={0.5} />
           </EffectComposer>

@@ -18,12 +18,14 @@ interface MicrogreenPlantProps {
   position?: [number, number, number];
   color?: string;
   delay?: number;
+  scale?: number;
 }
 
 export default function MicrogreenPlant({
   position = [0, 0, 0],
   color = "#39ff14",
   delay = 0,
+  scale = 1,
 }: MicrogreenPlantProps) {
   const stemRef = useRef<THREE.Mesh>(null);
   const leafGroupRef = useRef<THREE.Group>(null);
@@ -62,7 +64,7 @@ export default function MicrogreenPlant({
   });
 
   return (
-    <group position={position} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)}>
+    <group position={position} scale={scale} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)}>
       <Float speed={2} rotationIntensity={0.2} floatIntensity={0.5}>
         <group ref={stemRef}>
           {/* Stem */}

@@ -8,7 +8,8 @@
       "Bash(mkdir:*)",
       "Bash(npm uninstall:*)",
       "Bash(timeout:*)",
-      "Bash(ping:*)"
+      "Bash(ping:*)",
+      "Bash(npm run build:*)"
     ]
   }
 }

@@ -1,41 +1,38 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useMemo } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 
 export default function ParticulateMatter({ count = 100, color = "#39ff14" }) {
   const mesh = useRef<THREE.Points>(null);
 
-  const particlesPosition = useRef(new Float32Array(count * 3));
-
-  // Initialize random positions
-  if (particlesPosition.current.every((v) => v === 0)) {
+  const particlesPosition = useMemo(() => {
+    const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-        const i3 = i * 3;
-        particlesPosition.current[i3] = (Math.random() - 0.5) * 10;
-        particlesPosition.current[i3 + 1] = (Math.random() - 0.5) * 10;
-        particlesPosition.current[i3 + 2] = (Math.random() - 0.5) * 10;
+      const i3 = i * 3;
+      positions[i3] = (Math.random() - 0.5) * 10;
+      positions[i3 + 1] = (Math.random() - 0.5) * 10;
+      positions[i3 + 2] = (Math.random() - 0.5) * 10;
     }
-  }
+    return positions;
+  }, [count]);
 
   useFrame((state, delta) => {
     if (mesh.current) {
-        mesh.current.rotation.y += delta * 0.05;
-        mesh.current.rotation.x += delta * 0.02;
+      mesh.current.rotation.y += delta * 0.05;
+      mesh.current.rotation.x += delta * 0.02;
     }
   });
 
+  const geometry = useMemo(() => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(particlesPosition, 3));
+    return geo;
+  }, [particlesPosition]);
+
   return (
-    <points ref={mesh}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={particlesPosition.current}
-          itemSize={3}
-        />
-      </bufferGeometry>
+    <points ref={mesh} geometry={geometry}>
       <pointsMaterial
         size={0.05}
         color={color}
